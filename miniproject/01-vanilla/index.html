@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Feedback System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-box">
+                <h1>📋 Feedback Hub</h1>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="userRole">👤 Select Role:</label>
+                        <select id="userRole" required>
+                            <option value="">-- Choose Role --</option>
+                            <option value="admin">👨‍💼 Admin</option>
+                            <option value="student">🎓 Student</option>
+                            <option value="staff">👨‍🏫 Staff</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userId">🆔 User ID:</label>
+                        <input type="text" id="userId" placeholder="Enter your ID" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">🔐 Password:</label>
+                        <input type="password" id="password" placeholder="Enter password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">🚀 Login</button>
+                </form>
+                <div class="demo-info">
+                    <p>⚠️ Admin Password: <strong>admin123</strong></p>
+                    <p>✓ Student & Staff: Any ID & Password works</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="studentPage" class="page">
+        <nav class="navbar">
+            <h2>🎓 Student Dashboard</h2>
+            <div class="nav-right">
+                <span id="studentName"></span>
+                <button class="btn btn-danger" onclick="logout()">🚪 Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <div class="sidebar">
+                <button class="nav-btn active" onclick="switchTab('submitFeedback')">✍️ Submit Feedback</button>
+                <button class="nav-btn" onclick="switchTab('viewFeedback')">📊 View My Feedback</button>
+            </div>
+
+            <div class="content">
+                <!-- Submit Feedback -->
+                <div id="submitFeedback" class="tab-content active">
+                    <h3>✍️ Submit Feedback</h3>
+                    <form id="feedbackForm">
+                        <div class="form-group">
+                            <label for="subject">Subject:</label>
+                            <input type="text" id="subject" placeholder="Enter feedback subject" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Category:</label>
+                            <select id="category" required>
+                                <option value="">-- Select Category --</option>
+                                <option value="academic">Academic</option>
+                                <option value="infrastructure">Infrastructure</option>
+                                <option value="faculty">Faculty</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rating">Rating (1-5):</label>
+                            <select id="rating" required>
+                                <option value="1">1 - Poor</option>
+                                <option value="2">2 - Fair</option>
+                                <option value="3">3 - Good</option>
+                                <option value="4">4 - Very Good</option>
+                                <option value="5">5 - Excellent</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Feedback Message:</label>
+                            <textarea id="message" rows="6" placeholder="Enter your feedback" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                    </form>
+                </div>
+
+                <!-- View Feedback -->
+                <div id="viewFeedback" class="tab-content">
+                    <h3>📊 My Feedback History</h3>
+                    <div id="feedbackList" class="feedback-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Staff Dashboard -->
+    <div id="staffPage" class="page">
+        <nav class="navbar">
+            <h2>👨‍🏫 Staff Dashboard</h2>
+            <div class="nav-right">
+                <span id="staffName"></span>
+                <button class="btn btn-danger" onclick="logout()">🚪 Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <div class="sidebar">
+                <button class="nav-btn active" onclick="switchTab('submitStaffFeedback')">✍️ Submit Feedback</button>
+                <button class="nav-btn" onclick="switchTab('staffFeedback')">👁️ View Feedback</button>
+                <button class="nav-btn" onclick="switchTab('staffStats')">📈 Statistics</button>
+            </div>
+
+            <div class="content">
+                <!-- Submit Feedback -->
+                <div id="submitStaffFeedback" class="tab-content active">
+                    <h3>✍️ Submit Feedback</h3>
+                    <form id="staffFeedbackForm">
+                        <div class="form-group">
+                            <label for="staffSubject">Subject:</label>
+                            <input type="text" id="staffSubject" placeholder="Enter feedback subject" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="staffCategory">Category:</label>
+                            <select id="staffCategory" required>
+                                <option value="">-- Select Category --</option>
+                                <option value="academic">Academic</option>
+                                <option value="infrastructure">Infrastructure</option>
+                                <option value="faculty">Faculty</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="staffRating">Rating (1-5):</label>
+                            <select id="staffRating" required>
+                                <option value="1">1 - Poor</option>
+                                <option value="2">2 - Fair</option>
+                                <option value="3">3 - Good</option>
+                                <option value="4">4 - Very Good</option>
+                                <option value="5">5 - Excellent</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="staffMessage">Feedback Message:</label>
+                            <textarea id="staffMessage" rows="6" placeholder="Enter your feedback" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                    </form>
+                </div>
+
+                <!-- View Feedback -->
+                <div id="staffFeedback" class="tab-content">
+                    <h3>👁️ All Student Feedback</h3>
+                    <div id="staffFeedbackList" class="feedback-list"></div>
+                </div>
+
+                <!-- Statistics -->
+                <div id="staffStats" class="tab-content">
+                    <h3>📈 Feedback Statistics</h3>
+                    <div id="statsContainer" class="stats-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminPage" class="page">
+        <nav class="navbar">
+            <h2>👨‍💼 Admin Dashboard</h2>
+            <div class="nav-right">
+                <span id="adminName"></span>
+                <button class="btn btn-danger" onclick="logout()">🚪 Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <div class="sidebar">
+                <button class="nav-btn active" onclick="switchTab('allFeedback')">📋 All Feedback</button>
+                <button class="nav-btn" onclick="switchTab('adminStats')">📊 Statistics</button>
+                <button class="nav-btn" onclick="switchTab('manageUsers')">👥 Manage Users</button>
+            </div>
+
+            <div class="content">
+                <!-- All Feedback -->
+                <div id="allFeedback" class="tab-content active">
+                    <h3>📋 All Feedback</h3>
+                    <div class="filter-section">
+                        <input type="text" id="searchFeedback" placeholder="🔍 Search feedback..." class="search-box">
+                        <select id="filterCategory" class="filter-select">
+                            <option value="">All Categories</option>
+                            <option value="academic">Academic</option>
+                            <option value="infrastructure">Infrastructure</option>
+                            <option value="faculty">Faculty</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <select id="filterStatus" class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="reviewed">Reviewed</option>
+                            <option value="resolved">Resolved</option>
+                        </select>
+                    </div>
+                    <div id="adminFeedbackList" class="feedback-list"></div>
+                    <div class="export-section">
+                        <button class="btn btn-secondary" onclick="exportFeedbackCSV()">📥 Export as CSV</button>
+                        <button class="btn btn-secondary" onclick="printFeedback()">🖨️ Print Feedback</button>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div id="adminStats" class="tab-content">
+                    <h3>📊 System Statistics</h3>
+                    <div id="adminStatsContainer" class="stats-grid"></div>
+                    <div id="analyticsSection" class="analytics-section"></div>
+                </div>
+
+                <!-- Manage Users -->
+                <div id="manageUsers" class="tab-content">
+                    <h3>👥 Manage Users</h3>
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
